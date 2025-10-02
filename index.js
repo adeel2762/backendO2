@@ -9,7 +9,7 @@ const userRoutes = require('./src/routes/userroute');
 const connectDB = require('./src/configration/Connection');
 
 // Middleware
-app.use(cors());
+app.use(cors("*"));
 app.use(bodyParser.json());
 
 // Routes

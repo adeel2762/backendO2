@@ -1,10 +1,12 @@
 const mongoose = require('mongoose');
 
+require('dotenv').config();  
 const connectDB = async () => {
     try {
-        await mongoose.connect('mongodb://localhost:27017/mydb', {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
+        await mongoose.connect(process.env.MONGO_URI, {
+           tls: true,
+  tlsAllowInvalidCertificates: false,
+ 
         });
         console.log("✅ MongoDB Connected...");
     } catch (error) {
